@@ -10,9 +10,7 @@ An AI-powered learning platform designed to make daily revision more effective t
 
 <br>
 
-![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-67C090?style=for-the-badge)
-![Platform](https://img.shields.io/badge/PLATFORM-WEB-124170?style=for-the-badge)
-![License](https://img.shields.io/badge/LICENSE-MIT-26667F?style=for-the-badge)
+
 
 <br>
 
