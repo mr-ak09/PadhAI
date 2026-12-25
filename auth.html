@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#124170">
+    <title>Sign In / Sign Up | PadhAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <main class="auth-page">
+        <a class="back-home" href="index.html" aria-label="Back to PadhAI home"><i class="fa-solid fa-arrow-left"></i><span>Back to home</span></a>
+
+        <section class="auth-showcase" aria-label="About PadhAI">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">P</span>
+                <span class="brand-name">Padh<span>AI</span></span>
+            </a>
+
+            <div class="showcase-copy">
+                <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> YOUR AI-POWERED LEARNING COMPANION</span>
+                <h1>Learn smarter.<br><span>Remember longer.</span></h1>
+                <p>Turn what you study into lasting knowledge with focused quizzes, timely revision and a learning routine that works for you.</p>
+            </div>
+
+            <div class="showcase-preview" aria-hidden="true">
+                <div class="preview-top"><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-label">YOUR LEARNING SPACE</span></div>
+                <div class="preview-title"><div><small>WEEKLY PROGRESS</small><h2>Keep growing!</h2></div><span class="preview-icon"><i class="fa-solid fa-chart-line"></i></span></div>
+                <div class="preview-progress"><span></span></div>
+                <div class="preview-stats">
+                    <div><span class="stat-icon mint"><i class="fa-solid fa-brain"></i></span><b>Smart Quiz</b><small>Practice daily</small></div>
+                    <div><span class="stat-icon blue"><i class="fa-solid fa-rotate"></i></span><b>Revision</b><small>Remember more</small></div>
+                </div>
+                <div class="preview-note"><i class="fa-solid fa-circle-check"></i> Small steps. Stronger learning.</div>
+            </div>
+
+            <div class="showcase-footer"><span>Learn. Revise. Conquer.</span><span>© 2026 PadhAI</span></div>
+        </section>
+
+        <section class="auth-panel" aria-label="Account access">
+            <div class="auth-card">
+                <div class="mobile-brand"><span class="brand-mark">P</span><span class="brand-name">Padh<span>AI</span></span></div>
+
+                <div class="form-heading">
+                    <span class="eyebrow" id="form-eyebrow">WELCOME BACK</span>
+                    <h2 id="form-title">Sign in to PadhAI</h2>
+                    <p id="form-subtitle">Continue your learning journey.</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Choose account action">
+                    <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form">Sign In</button>
+                    <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-form">Create Account</button>
+                </div>
+
+                <form id="login-form" class="auth-form" novalidate>
+                    <label for="login-email">Email address</label>
+                    <div class="input-wrap"><i class="fa-regular fa-envelope"></i><input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+
+                    <div class="label-row"><label for="login-password">Password</label><a href="#" class="text-link" id="forgot-link">Forgot password?</a></div>
+                    <div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="password-toggle" type="button" data-target="login-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+
+                    <label class="check-row"><input type="checkbox" id="remember-me"><span class="custom-check"></span><span>Remember me</span></label>
+                    <button class="submit-btn" type="submit">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+
+                <form id="signup-form" class="auth-form" novalidate hidden>
+                    <label for="signup-name">Full name</label>
+                    <div class="input-wrap"><i class="fa-regular fa-user"></i><input id="signup-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required minlength="2"></div>
+
+                    <label for="signup-email">Email address</label>
+                    <div class="input-wrap"><i class="fa-regular fa-envelope"></i><input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+
+                    <label for="signup-password">Create password</label>
+                    <div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="signup-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8"><button class="password-toggle" type="button" data-target="signup-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+                    <p class="field-hint">Use at least 8 characters for your password.</p>
+
+                    <label class="check-row terms-row"><input type="checkbox" id="agree-terms" required><span class="custom-check"></span><span>I agree to the <a href="#" class="text-link">Terms of Service</a> and <a href="#" class="text-link">Privacy Policy</a>.</span></label>
+                    <button class="submit-btn" type="submit">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+
+                <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+                <div class="form-bottom"><span id="bottom-prompt">New to PadhAI?</span> <button type="button" id="bottom-switch">Create an account</button></div>
+                <p class="secure-note"><i class="fa-solid fa-shield-halved"></i> Your learning journey starts with one small step.</p>
+            </div>
+        </section>
+    </main>
+    <script src="auth.js"></script>
+</body>
+</html>

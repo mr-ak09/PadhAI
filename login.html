@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PadhAI - Login & Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Your Website's Color Palette */
+    :root {
+      --light-mint: #ddf4e7;
+      --sage-green: #67c090;
+      --dusty-blue: #26667f;
+      --deep-navy: #124170;
+      --black-bg: #1a1a1a;
+      
+      /* UI Mappings */
+      --text-main: #124170;
+      --text-muted: #526b7a;
+      --border-color: #d1e2dc;
+      --input-focus: #26667f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f4faf7;
+      color: var(--text-main);
+    }
+
+    /* Demo Website Section */
+    .hero-demo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      gap: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    .open-btn {
+      padding: 0.85rem 2.2rem;
+      background: var(--deep-navy);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(18, 65, 112, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--dusty-blue);
+      transform: translateY(-2px);
+    }
+
+    /* Transparent Blurred Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.45); /* Uses --black-bg with transparency */
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Auth Card */
+    .auth-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 45px rgba(18, 65, 112, 0.15);
+      border: 1px solid var(--light-mint);
+      transform: scale(0.94) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .auth-card {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Close Button */
+    .close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--light-mint);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--deep-navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--sage-green);
+      color: #ffffff;
+    }
+
+    /* Brand Header */
+    .brand {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: var(--light-mint);
+      border-radius: 14px;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--sage-green);
+    }
+
+    .brand-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Tab Switcher */
+    .tab-switch {
+      display: flex;
+      background: var(--light-mint);
+      padding: 0.3rem;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.65rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--dusty-blue);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--deep-navy);
+      box-shadow: 0 2px 6px rgba(18, 65, 112, 0.08);
+    }
+
+    /* Forms */
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .auth-form.active {
+      display: flex;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--deep-navy);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      font-size: 0.9375rem;
+      color: var(--deep-navy);
+      outline: none;
+      transition: all 0.2s ease;
+      background: #ffffff;
+    }
+
+    .form-group input::placeholder {
+      color: #9bb3ab;
+    }
+
+    .form-group input:focus {
+      border-color: var(--dusty-blue);
+      box-shadow: 0 0 0 3.5px rgba(103, 192, 144, 0.25);
+    }
+
+    /* Options */
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      accent-color: var(--sage-green);
+    }
+
+    .forgot-link {
+      color: var(--dusty-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      color: var(--deep-navy);
+      text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--deep-navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background: var(--dusty-blue);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Terms */
+    .terms-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .terms-text a {
+      color: var(--dusty-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .terms-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page Trigger Button -->
+  <div class="hero-demo">
+    <h1>PadhAI Platform</h1>
+    <p>Click below to test the overlay form modal</p>
+    <button class="open-btn" onclick="openAuthModal('login')">Log In / Sign Up</button>
+  </div>
+
+  <!-- Transparent Blurred Background Overlay -->
+  <div class="modal-overlay" id="auth-modal" onclick="handleBackdropClick(event)">
+    <div class="auth-card">
+      <button class="close-btn" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+      
+      <!-- Brand Details -->
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <h1 class="brand-title">Padh<span>AI</span></h1>
+        <p class="brand-subtitle">Your personalized learning companion</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-switch">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Log In</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active" onsubmit="handleSubmit(event, 'Log In')">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="student@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#forgot" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form" onsubmit="handleSubmit(event, 'Registration')">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="John Doe" required autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" placeholder="student@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="••••••••" required autocomplete="new-password" minlength="8" />
+        </div>
+
+        <p class="terms-text">
+          By registering, you agree to PadhAI's <a href="#terms">Terms</a> & <a href="#privacy">Privacy Policy</a>.
+        </p>
+
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('auth-modal');
+
+    function openAuthModal(defaultTab = 'login') {
+      switchTab(defaultTab);
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Lock webpage scroll while modal is active
+    }
+
+    function closeAuthModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === modal) {
+        closeAuthModal();
+      }
+    }
+
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+      document.getElementById('login-form').classList.toggle('active', isLogin);
+      document.getElementById('register-form').classList.toggle('active', !isLogin);
+    }
+
+    function handleSubmit(e, type) {
+      e.preventDefault();
+      alert(`${type} submitted successfully!`);
+      closeAuthModal();
+    }
+  </script>
+</body>
+</html>

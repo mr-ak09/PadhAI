@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PadhAI | Learn. Revise. Conquer.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+    /* PadhAI Login / Signup popup */
+    .auth-overlay{position:fixed;inset:0;background:rgba(18,65,112,.68);backdrop-filter:blur(7px);display:none;justify-content:center;align-items:center;z-index:999999;padding:20px;box-sizing:border-box}
+    .auth-overlay.active{display:flex}
+    .auth-modal{position:relative;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;box-sizing:border-box;padding:38px;background:#fff;border-radius:22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.22);font-family:'Poppins',sans-serif;animation:authPop .25s ease}
+    @keyframes authPop{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .auth-modal h2{color:#124170;font-size:26px;margin:0 0 9px}.auth-modal h2 span{color:#67c090}
+    .auth-modal p{color:#718096;margin:0 0 20px}
+    .auth-close{position:absolute;right:15px;top:9px;border:0;background:transparent;color:#124170;font-size:30px;cursor:pointer}
+    .auth-btn{display:block;width:100%;padding:13px 16px;margin-top:12px;border:0;border-radius:10px;background:#124170;color:white;font:600 15px 'Poppins',sans-serif;cursor:pointer;transition:.2s}
+    .auth-btn:hover{background:#26667f;transform:translateY(-1px)}.auth-btn.secondary{background:#67c090;color:#124170}.auth-btn.secondary:hover{background:#ddf4e7}
+    .auth-modal input{display:block;width:100%;box-sizing:border-box;padding:13px 14px;margin:0 0 13px;border:1px solid #dce7e1;border-radius:9px;font:14px 'Poppins',sans-serif;outline:none}
+    .auth-modal input:focus{border-color:#67c090;box-shadow:0 0 0 3px rgba(103,192,144,.15)}
+    .auth-switch{margin:18px 0 0!important;font-size:13px}.auth-switch a{color:#26667f;font-weight:600;text-decoration:none}
+    body.auth-open{overflow:hidden}
+    @media(max-width:480px){.auth-modal{padding:34px 22px 25px}}
+
+</style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            <img src="logo3.png" alt="PadhAI Logo">
+        </a>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icon">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <!-- <a href="#how-it-works">How It Works</a> -->
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+            <!-- <a href="#" class="login-btn">Sign In</a> -->
+            <a href="#" class="nav-cta" data-auth-open>Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i>
+                Your AI-Powered Learning Companion
+            </div>
+
+            <h1>
+                Stop Studying Hard.
+                <span>Start Learning Smart.</span>
+            </h1>
+
+            <p>
+                Transform the way you learn with AI-powered quizzes,
+                personalized revision and smarter daily practice.
+                Learn better, remember longer and achieve more.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#" class="primary-btn" data-auth-open>
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <i class="fas fa-check-circle"></i>
+                Learn at your own pace. Improve every day.
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD PREVIEW -->
+
+        <div class="hero-visual">
+
+            <div class="dashboard-slider">
+
+                    <!-- SLIDE 1: LEARNING OVERVIEW -->
+                    <div class="dashboard-slide active">
+
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="small-text">YOUR LEARNING SPACE</span>
+                                <h3>Welcome Back!</h3>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+
+                        <div class="learning-card">
+                            <div class="card-top">
+                                <span>Learning Overview</span>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+
+                            <h2>Keep Growing!</h2>
+                            <p>Your learning journey starts here.</p>
+
+                            <div class="progress-info">
+                                <span>Weekly Goal</span>
+                                <span>60%</span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width:60%"></div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+
+                            <div class="mini-card">
+                                <div class="mini-icon green">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Smart Quiz</h3>
+                                <p>AI-powered practice</p>
+                            </div>
+
+                            <div class="mini-card">
+                                <div class="mini-icon blue">
+                                    <i class="fas fa-sync"></i>
+                                </div>
+                                <h3>Revision</h3>
+                                <p>Revise smarter</p>
+                            </div>
+
+                            <div class="mini-card">
+                                <div class="mini-icon orange">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <h3>Progress</h3>
+                                <p>Track your growth</p>
+                            </div>
+
+                            <div class="mini-card">
+                                <div class="mini-icon purple">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3>Planner</h3>
+                                <p>Stay organized</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- SLIDE 2: SMART QUIZ -->
+                    <div class="dashboard-slide">
+
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="small-text">AI POWERED LEARNING</span>
+                                <h3>Smart Quiz</h3>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                        </div>
+
+                        <div class="quiz-card">
+                            <span class="quiz-label">YOUR DAILY CHALLENGE</span>
+                            <h2>Test Your Knowledge!</h2>
+                            <p>Topic: Web Development</p>
+
+                            <div class="quiz-question">
+                                <span>QUESTION 01 / 10</span>
+                                <h3>Which language is used to structure a web page?</h3>
+
+                                <div class="quiz-option correct">
+                                    <span>A.</span> HTML
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+
+                                <div class="quiz-option">
+                                    <span>B.</span> Python
+                                </div>
+
+                                <div class="quiz-option">
+                                    <span>C.</span> Java
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-bottom">
+                            <span><i class="fas fa-bolt"></i> AI Generated Questions</span>
+                            <span>10 Questions</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SLIDE 3: REVISION -->
+                    <div class="dashboard-slide">
+
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="small-text">SMART REVISION SYSTEM</span>
+                                <h3>Revision Center</h3>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="revision-card">
+                            <h2>Keep Your Memory Fresh!</h2>
+                            <p>Topics waiting for revision.</p>
+
+                            <div class="revision-item">
+                                <div class="revision-icon green">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div>
+                                    <h4>HTML & CSS</h4>
+                                    <p>Last studied: Yesterday</p>
+                                </div>
+                                <span class="revision-tag">Today</span>
+                            </div>
+
+                            <div class="revision-item">
+                                <div class="revision-icon blue">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div>
+                                    <h4>Database Basics</h4>
+                                    <p>Last studied: 3 days ago</p>
+                                </div>
+                                <span class="revision-tag">Due</span>
+                            </div>
+
+                            <div class="revision-item">
+                                <div class="revision-icon orange">
+                                    <i class="fab fa-js"></i>
+                                </div>
+                                <div>
+                                    <h4>JavaScript</h4>
+                                    <p>Last studied: 5 days ago</p>
+                                </div>
+                                <span class="revision-tag">Due</span>
+                            </div>
+
+                        </div>
+
+                        <div class="revision-footer">
+                            <i class="fas fa-check-circle"></i>
+                            Consistency makes learning stronger.
+                        </div>
+
+                    </div>
+
+
+                    <!-- SLIDE 4: DAILY TEST -->
+                    <div class="dashboard-slide">
+
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="small-text">TEST YOURSELF</span>
+                                <h3>Daily Performance</h3>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                        </div>
+
+                        <div class="test-card">
+                            <span class="quiz-label">TODAY'S TEST RESULT</span>
+
+                            <div class="score-circle">
+                                <div>
+                                    <h2>85%</h2>
+                                    <p>Score</p>
+                                </div>
+                            </div>
+
+                            <h3>Excellent Progress!</h3>
+                            <p>Keep practicing to improve your performance.</p>
+                        </div>
+
+                        <div class="test-stats">
+                            <div>
+                                <h3>17</h3>
+                                <p>Correct</p>
+                            </div>
+
+                            <div>
+                                <h3>03</h3>
+                                <p>Incorrect</p>
+                            </div>
+
+                            <div>
+                                <h3>20</h3>
+                                <p>Total</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SLIDE 5: STUDY PLANNER -->
+                    <div class="dashboard-slide">
+
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="small-text">PLAN YOUR LEARNING</span>
+                                <h3>Study Planner</h3>
+                            </div>
+                            <div class="profile-icon">
+                                <i class="far fa-calendar-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="planner-card">
+                            <h2>Your Daily Schedule</h2>
+                            <p>Make every study session count.</p>
+
+                            <div class="planner-item">
+                                <span class="planner-time">09:00 AM</span>
+                                <div>
+                                    <h4>HTML & CSS</h4>
+                                    <p>Learn new concepts</p>
+                                </div>
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+
+                            <div class="planner-item">
+                                <span class="planner-time">11:00 AM</span>
+                                <div>
+                                    <h4>Smart Quiz</h4>
+                                    <p>Practice daily questions</p>
+                                </div>
+                                <i class="fas fa-circle"></i>
+                            </div>
+
+                            <div class="planner-item">
+                                <span class="planner-time">02:00 PM</span>
+                                <div>
+                                    <h4>Revision</h4>
+                                    <p>Review previous topics</p>
+                                </div>
+                                <i class="fas fa-circle"></i>
+                            </div>
+
+                            <div class="planner-item">
+                                <span class="planner-time">05:00 PM</span>
+                                <div>
+                                    <h4>Daily Test</h4>
+                                    <p>Check your progress</p>
+                                </div>
+                                <i class="fas fa-circle"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                <!-- SLIDER CONTROLS -->
+
+                <div class="slider-controls">
+                    <button class="slider-arrow prev-slide" aria-label="Previous slide" type="button">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="slider-dots">
+                        <button class="slider-dot active" aria-label="Slide 1" type="button"></button>
+                        <button class="slider-dot" aria-label="Slide 2" type="button"></button>
+                        <button class="slider-dot" aria-label="Slide 3" type="button"></button>
+                        <button class="slider-dot" aria-label="Slide 4" type="button"></button>
+                        <button class="slider-dot" aria-label="Slide 5" type="button"></button>
+                    </div>
+
+                    <button class="slider-arrow next-slide" aria-label="Next slide" type="button">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <!-- END SLIDER CONTROLS -->
+
+            </div>
+            <!-- END DASHBOARD SLIDER -->
+
+        </div>
+        <!-- END HERO VISUAL -->
+
+    </section>
+
+
+    <!-- STATISTICS / INTRODUCTION -->
+
+    <section class="intro" id="about">
+
+        <div class="section-label">WELCOME TO PADHAI</div>
+
+        <h2>
+            Learning should be
+            <span>smarter, not harder.</span>
+        </h2>
+
+        <p>
+            PadhAI brings AI-powered learning and personalized revision
+            together in one place. Turn what you study into what you remember.
+        </p>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI Powered</h3>
+                <p>Intelligent quiz generation</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-calendar-day"></i>
+                <h3>Daily Practice</h3>
+                <p>Build consistent learning habits</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Personalized</h3>
+                <p>Learning around your needs</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3>Anytime</h3>
+                <p>Learn at your own pace</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features" id="features">
+
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2>
+            Everything You Need to
+            <span>Learn Better.</span>
+        </h2>
+
+        <p class="section-description">
+            Your complete learning companion, designed to make studying
+            more effective and revision more meaningful.
+        </p>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+                    <i class="fas fa-brain"></i>
+                </div>
+
+                <h3>Smart AI Quiz</h3>
+
+                <p>
+                    Turn any studied topic into an interactive quiz
+                    with AI-generated questions.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon blue">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+
+                <h3>Smart Revision</h3>
+
+                <p>
+                    Revisit important topics and strengthen your
+                    understanding through regular practice.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon orange">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+                <h3>Progress Tracking</h3>
+
+                <p>
+                    Understand your performance and identify
+                    areas where you can improve.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon purple">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+
+                <h3>Daily Tests</h3>
+
+                <p>
+                    Test your knowledge regularly and build
+                    confidence through daily practice.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon pink">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <h3>Study Planner</h3>
+
+                <p>
+                    Organize your learning activities and
+                    stay focused on your study goals.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon teal">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+
+                <h3>Smart Notes</h3>
+
+                <p>
+                    Keep your important study notes organized
+                    and accessible whenever you need them.
+                </p>
+
+                <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works" id="how-it-works">
+
+        <div class="section-label">SIMPLE. SMART. EFFECTIVE.</div>
+
+        <h2>
+            Three Steps to
+            <span>Smarter Learning.</span>
+        </h2>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <i class="fas fa-book-open"></i>
+
+                <h3>Choose Your Topic</h3>
+
+                <p>
+                    Enter the topic you have studied and
+                    want to revise.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <i class="fas fa-wand-magic-sparkles"></i>
+
+                <h3>Generate Your Quiz</h3>
+
+                <p>
+                    Let AI create questions based on
+                    your selected topic.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <i class="fas fa-trophy"></i>
+
+                <h3>Learn & Improve</h3>
+
+                <p>
+                    Practice, review your mistakes
+                    and strengthen your knowledge.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA SECTION -->
+
+    <section class="cta-section" id="contact">
+
+        <div class="cta-content">
+
+            <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+
+            <h2>
+                Make Every Study Session
+                <span>Count.</span>
+            </h2>
+
+            <p>
+                Study smarter, revise regularly and make
+                every day a step towards your goals.
+            </p>
+
+            <a href="#" class="cta-button" data-auth-open>
+                Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <img src="logo3.png" alt="PadhAI Logo">
+
+                <p>Learn. Revise. Conquer.</p>
+
+                <p class="footer-description">
+                    Making learning smarter through
+                    AI-powered revision and practice.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Support</h3>
+
+                <a href="#contact">Contact Us</a>
+                <a href="#">Help Center</a>
+                <a href="#">FAQs</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Legal</h3>
+
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 PadhAI. All Rights Reserved.</p>
+
+            <p>Designed for smarter learning.</p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- LOGIN / SIGNUP POPUP -->
+    <div class="auth-overlay" id="authOverlay" aria-hidden="true">
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button class="auth-close" id="authClose" type="button" aria-label="Close popup">&times;</button>
+
+            <!-- LOGIN / SIGNUP CHOICE -->
+            <div id="authOptions">
+                <h2 id="authTitle">Welcome to <span>PadhAI</span></h2>
+                <p>Start your smarter learning journey.</p>
+                <button id="openLogin" class="auth-btn" type="button">Login</button>
+                <button id="openSignup" class="auth-btn secondary" type="button">Create Account</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginSection" style="display: none;">
+                <h2>Welcome Back!</h2>
+                <p>Login to continue learning.</p>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupSection" style="display: none;">
+                <h2>Create Account</h2>
+                <p>Join PadhAI and learn smarter.</p>
+                <form id="signupForm">
+                    <input type="text" id="signupName" placeholder="Full Name" autocomplete="name" required>
+                    <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="email" required>
+                    <input type="password" id="signupPassword" placeholder="Password (minimum 6 characters)" minlength="6" autocomplete="new-password" required>
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" minlength="6" autocomplete="new-password" required>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation libraries: load after the page markup -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="padhai.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const overlay = document.getElementById('authOverlay');
+        const options = document.getElementById('authOptions');
+        const login = document.getElementById('loginSection');
+        const signup = document.getElementById('signupSection');
+        const show = (section) => { options.style.display = section === 'options' ? 'block' : 'none'; login.style.display = section === 'login' ? 'block' : 'none'; signup.style.display = section === 'signup' ? 'block' : 'none'; };
+        const open = () => { overlay.classList.add('active'); overlay.setAttribute('aria-hidden','false'); document.body.classList.add('auth-open'); show('options'); };
+        const close = () => { overlay.classList.remove('active'); overlay.setAttribute('aria-hidden','true'); document.body.classList.remove('auth-open'); };
+        document.querySelectorAll('[data-auth-open]').forEach(el => el.addEventListener('click', function(e){ e.preventDefault(); open(); }));
+        document.getElementById('authClose').addEventListener('click', close);
+        document.getElementById('openLogin').addEventListener('click', () => show('login'));
+        document.getElementById('openSignup').addEventListener('click', () => show('signup'));
+        document.getElementById('showSignup').addEventListener('click', e => { e.preventDefault(); show('signup'); });
+        document.getElementById('showLogin').addEventListener('click', e => { e.preventDefault(); show('login'); });
+        overlay.addEventListener('click', e => { if(e.target === overlay) close(); });
+        document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('active')) close(); });
+        document.getElementById('signupForm').addEventListener('submit', function(e){ e.preventDefault(); const p=document.getElementById('signupPassword').value; const c=document.getElementById('confirmPassword').value; if(p!==c){ alert('Passwords do not match.'); return; } alert('Signup form is working. Real account creation requires backend authentication.'); this.reset(); show('login'); });
+        document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Login form is working. Real login requires backend authentication.'); this.reset(); });
+    });
+    </script>
+
+</body>
+
+</html>
