@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PadhAI | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="index.html" class="brand">
+                <img src="logo3.png" alt="PadhAI Logo">
+            </a>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="side-nav">
+
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-border-all"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="smart-quiz.html" class="nav-item">
+                    <i class="fas fa-brain"></i>
+                    <span>Smart Quiz</span>
+                </a>
+
+                <a href="revision.html" class="nav-item">
+                    <i class="fas fa-rotate"></i>
+                    <span>Revision</span>
+                </a>
+
+                <a href="progress.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>My Progress</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">PERSONAL</div>
+
+            <nav class="side-nav">
+
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="index.html#contact" class="nav-item">
+                    <i class="fas fa-headset"></i>
+                    <span>Help & Support</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-tip">
+                    <div class="tip-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+
+                    <h4>Learning Tip</h4>
+
+                    <p>
+                        Short, consistent revision sessions
+                        can help strengthen your memory.
+                    </p>
+                </div>
+
+                <a href="index.html" class="logout-btn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    Sign Out
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class="far fa-bell"></i>
+                    </button>
+
+                    <div class="user-mini">
+
+                        <div class="user-avatar">S</div>
+
+                        <div>
+                            <h4>Student</h4>
+                            <span>Learner</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="page-content">
+
+                <!-- WELCOME -->
+
+                <section class="welcome-section">
+
+                    <div>
+
+                        <span class="welcome-tag">
+                            <i class="fas fa-sparkles"></i>
+                            YOUR LEARNING SPACE
+                        </span>
+
+                        <h1 id="welcomeHeading">
+                            Welcome back, Student!
+                        </h1>
+
+                        <p>
+                            Every small revision brings you closer
+                            to mastering what you learn.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-date">
+                        <i class="far fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+
+                            <span class="stat-label">LEARNING</span>
+                        </div>
+
+                        <h2>24</h2>
+                        <p>Topics Studied</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <i class="fas fa-brain"></i>
+                            </div>
+
+                            <span class="stat-label">PRACTICE</span>
+                        </div>
+
+                        <h2>18</h2>
+                        <p>Quizzes Completed</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+
+                            <span class="stat-label">PERFORMANCE</span>
+                        </div>
+
+                        <h2>85%</h2>
+                        <p>Average Accuracy</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-fire"></i>
+                            </div>
+
+                            <span class="stat-label">CONSISTENCY</span>
+                        </div>
+
+                        <h2>7 Days</h2>
+                        <p>Learning Streak</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>What would you like to do today?</p>
+                        </div>
+                    </div>
+
+
+                    <div class="action-grid">
+
+                        <a href="smart-quiz.html" class="action-card quiz-action">
+
+                            <div class="action-icon">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                            </div>
+
+                            <div>
+                                <h3>Create Smart Quiz</h3>
+                                <p>Generate questions from your studied topics.</p>
+                            </div>
+
+                            <i class="fas fa-arrow-right action-arrow"></i>
+
+                        </a>
+
+
+                        <a href="revision.html" class="action-card revision-action">
+
+                            <div class="action-icon">
+                                <i class="fas fa-rotate"></i>
+                            </div>
+
+                            <div>
+                                <h3>Start Revision</h3>
+                                <p>Revisit topics and strengthen your memory.</p>
+                            </div>
+
+                            <i class="fas fa-arrow-right action-arrow"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LOWER GRID -->
+
+                <section class="content-grid">
+
+
+                    <!-- REVISION -->
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Today's Revision</h2>
+                                <p>Topics ready for another review.</p>
+                            </div>
+
+                            <a href="revision.html">View All</a>
+
+                        </div>
+
+
+                        <div class="revision-list">
+
+                            <div class="revision-item">
+
+                                <div class="subject-icon subject-blue">
+                                    <i class="fas fa-code"></i>
+                                </div>
+
+                                <div class="revision-info">
+                                    <h4>Java Programming</h4>
+                                    <p>Object-Oriented Programming</p>
+                                </div>
+
+                                <span class="difficulty medium">
+                                    Medium
+                                </span>
+
+                            </div>
+
+
+                            <div class="revision-item">
+
+                                <div class="subject-icon subject-green">
+                                    <i class="fas fa-database"></i>
+                                </div>
+
+                                <div class="revision-info">
+                                    <h4>Database Management</h4>
+                                    <p>SQL Fundamentals</p>
+                                </div>
+
+                                <span class="difficulty easy">
+                                    Easy
+                                </span>
+
+                            </div>
+
+
+                            <div class="revision-item">
+
+                                <div class="subject-icon subject-purple">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+
+                                <div class="revision-info">
+                                    <h4>Web Development</h4>
+                                    <p>JavaScript Concepts</p>
+                                </div>
+
+                                <span class="difficulty hard">
+                                    Hard
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DAILY GOAL -->
+
+                    <div class="content-card goal-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h2>Daily Learning Goal</h2>
+                                <p>Consistency is the key.</p>
+                            </div>
+
+                            <i class="fas fa-bullseye goal-heading-icon"></i>
+                        </div>
+
+
+                        <div class="goal-circle">
+
+                            <div class="goal-inner">
+                                <h2>70%</h2>
+                                <span>Completed</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-details">
+
+                            <div>
+                                <span>Today's target</span>
+                                <strong>60 minutes</strong>
+                            </div>
+
+                            <div>
+                                <span>Time studied</span>
+                                <strong>42 minutes</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-progress">
+                            <div></div>
+                        </div>
+
+                        <p class="goal-message">
+                            You're doing great! Keep going.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <section class="content-card activity-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Your recent learning sessions.</p>
+                        </div>
+
+                        <a href="progress.html">View Progress</a>
+
+                    </div>
+
+
+                    <div class="activity-table">
+
+                        <div class="activity-row activity-header">
+                            <span>ACTIVITY</span>
+                            <span>DATE</span>
+                            <span>SCORE</span>
+                            <span>STATUS</span>
+                        </div>
+
+
+                        <div class="activity-row">
+                            <div class="activity-name">
+                                <i class="fas fa-code"></i>
+                                <span>Java Fundamentals Quiz</span>
+                            </div>
+
+                            <span>Today</span>
+                            <strong>90%</strong>
+                            <span class="status completed">Completed</span>
+                        </div>
+
+
+                        <div class="activity-row">
+                            <div class="activity-name">
+                                <i class="fas fa-database"></i>
+                                <span>SQL Practice</span>
+                            </div>
+
+                            <span>Yesterday</span>
+                            <strong>80%</strong>
+                            <span class="status completed">Completed</span>
+                        </div>
+
+
+                        <div class="activity-row">
+                            <div class="activity-name">
+                                <i class="fas fa-globe"></i>
+                                <span>JavaScript Revision</span>
+                            </div>
+
+                            <span>22 Dec</span>
+                            <strong>75%</strong>
+                            <span class="status completed">Completed</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+                    <p>© 2026 PadhAI. Learn. Revise. Conquer.</p>
+
+                    <span>Made for smarter learning.</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

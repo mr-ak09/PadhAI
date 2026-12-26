@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Quiz | PadhAI</title>
+
+    <link rel="stylesheet" href="smart-quiz.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+            <span>Padh<span class="logo-highlight">AI</span></span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="smart-quiz.html" class="menu-link active">
+                <i class="fas fa-brain"></i>
+                <span>Smart Quiz</span>
+            </a>
+
+            <a href="revision.html" class="menu-link">
+                <i class="fas fa-book-open"></i>
+                <span>Revision</span>
+            </a>
+
+            <a href="progress.html" class="menu-link">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <p class="menu-heading second-heading">PERSONAL</p>
+
+            <a href="profile.html" class="menu-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="index.html#contact" class="menu-link">
+                <i class="fas fa-headset"></i>
+                <span>Help & Support</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h4>Keep Learning!</h4>
+                <p>Small steps today, big achievements tomorrow.</p>
+            </div>
+
+            <a href="index.html" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Dashboard</span>
+                <i class="fas fa-chevron-right"></i>
+                <strong>Smart Quiz</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">LEARN SMARTER WITH PADHAI</p>
+                    <h1>Smart <span>Quiz</span></h1>
+                    <p class="page-description">
+                        Turn what you've learned into knowledge that lasts.
+                        Create a quiz and test your understanding.
+                    </p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+            </div>
+
+
+            <!-- QUIZ CREATION -->
+            <section class="quiz-setup card" id="setupSection">
+
+                <div class="section-title">
+                    <div class="title-icon">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+
+                    <div>
+                        <h2>Create Your Quiz</h2>
+                        <p>Customize your quiz according to your learning needs.</p>
+                    </div>
+                </div>
+
+
+                <form id="quizForm">
+
+                    <div class="form-group full-width">
+                        <label for="topic">What topic have you studied?</label>
+
+                        <div class="input-wrapper">
+                            <i class="fas fa-book-open"></i>
+
+                            <input
+                                type="text"
+                                id="topic"
+                                placeholder="Example: Java Programming, DBMS, Operating Systems..."
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="subject">Select Subject</label>
+
+                            <select id="subject" required>
+                                <option value="">Choose a subject</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Database">Database Management</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="difficulty">Difficulty Level</label>
+
+                            <select id="difficulty" required>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="questionCount">Number of Questions</label>
+
+                            <select id="questionCount">
+                                <option value="5">5 Questions</option>
+                                <option value="10" selected>10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="quizTime">Time Limit</label>
+
+                            <select id="quizTime">
+                                <option value="5">5 Minutes</option>
+                                <option value="10" selected>10 Minutes</option>
+                                <option value="15">15 Minutes</option>
+                                <option value="20">20 Minutes</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="quiz-info">
+                        <div>
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Focus on understanding, not memorizing.</span>
+                        </div>
+
+                        <span class="demo-label">
+                            <i class="fas fa-flask"></i> Demo Mode
+                        </span>
+                    </div>
+
+
+                    <button type="submit" class="generate-btn">
+                        <span>Generate My Quiz</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- QUIZ AREA -->
+            <section class="quiz-area card hidden" id="quizSection">
+
+                <div class="quiz-top">
+
+                    <div>
+                        <p class="eyebrow">YOUR LEARNING SESSION</p>
+                        <h2 id="quizTopic">Quiz</h2>
+                        <p class="quiz-subtitle" id="quizDetails"></p>
+                    </div>
+
+                    <div class="timer-box">
+                        <i class="far fa-clock"></i>
+                        <span id="timer">10:00</span>
+                    </div>
+
+                </div>
+
+
+                <div class="quiz-progress-info">
+                    <span id="questionNumber">Question 1 of 5</span>
+                    <span id="progressPercent">20% Completed</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+
+                <div class="question-container">
+
+                    <div class="question-label">QUESTION</div>
+
+                    <h3 id="questionText"></h3>
+
+                    <div class="options-container" id="optionsContainer"></div>
+
+                </div>
+
+
+                <div class="quiz-navigation">
+
+                    <button type="button" class="secondary-btn" id="exitQuiz">
+                        <i class="fas fa-arrow-left"></i>
+                        Exit Quiz
+                    </button>
+
+                    <button type="button" class="next-btn" id="nextQuestion">
+                        Next Question
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <button type="button" class="submit-btn hidden" id="submitQuiz">
+                        Submit Quiz
+                        <i class="fas fa-check"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section class="results-area card hidden" id="resultsSection">
+
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+
+                <p class="eyebrow">QUIZ COMPLETED</p>
+
+                <h2 id="resultHeading">Well Done!</h2>
+
+                <p class="result-description">
+                    Every attempt is a step towards better learning.
+                </p>
+
+
+                <div class="score-circle" id="scoreCircle">
+                    <div>
+                        <strong id="scorePercent">0%</strong>
+                        <span>Your Score</span>
+                    </div>
+                </div>
+
+
+                <div class="result-stats">
+
+                    <div class="result-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <strong id="correctAnswers">0</strong>
+                        <span>Correct</span>
+                    </div>
+
+                    <div class="result-stat">
+                        <i class="fas fa-times-circle"></i>
+                        <strong id="wrongAnswers">0</strong>
+                        <span>Incorrect</span>
+                    </div>
+
+                    <div class="result-stat">
+                        <i class="fas fa-question-circle"></i>
+                        <strong id="totalQuestions">0</strong>
+                        <span>Total</span>
+                    </div>
+
+                </div>
+
+
+                <div class="result-message" id="resultMessage"></div>
+
+
+                <div class="result-actions">
+                    <button class="generate-btn" id="retryQuiz">
+                        <i class="fas fa-redo"></i>
+                        Try Again
+                    </button>
+
+                    <button class="secondary-btn" id="newQuiz">
+                        Create New Quiz
+                    </button>
+                </div>
+
+
+                <div class="answer-review">
+                    <h3><i class="fas fa-list-check"></i> Answer Review</h3>
+                    <div id="reviewContainer"></div>
+                </div>
+
+            </section>
+
+
+            <!-- BOTTOM NOTE -->
+            <div class="bottom-note">
+                <i class="fas fa-shield-alt"></i>
+                <p>Your learning journey matters. Keep practicing and improving every day.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="smart-quiz.js"></script>
+
+</body>
+</html>

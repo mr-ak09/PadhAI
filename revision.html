@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision | PadhAI</title>
+
+    <link rel="stylesheet" href="revision.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <a href="index.html">
+                <span>Padh</span><span class="logo-highlight">AI</span>
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-item">
+                <span class="menu-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="smart-quiz.html" class="menu-item">
+                <span class="menu-icon">✎</span>
+                <span>Smart Quiz</span>
+            </a>
+
+            <a href="revision.html" class="menu-item active">
+                <span class="menu-icon">↻</span>
+                <span>Revision</span>
+            </a>
+
+            <a href="progress.html" class="menu-item">
+                <span class="menu-icon">▥</span>
+                <span>My Progress</span>
+            </a>
+
+            <p class="menu-label second-label">PERSONAL</p>
+
+            <a href="profile.html" class="menu-item">
+                <span class="menu-icon">♙</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="index.html#contact" class="menu-item">
+                <span class="menu-icon">☏</span>
+                <span>Help & Support</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <div class="tip-icon">✦</div>
+                <h4>Keep Learning!</h4>
+                <p>Small revisions today create stronger memories tomorrow.</p>
+            </div>
+
+            <a href="index.html" class="menu-item logout-item">
+                <span class="menu-icon">↪</span>
+                <span>Sign Out</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu-btn" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Pages</span>
+                <span>/</span>
+                <strong>Revision</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+
+                <a href="profile.html" class="user-avatar">A</a>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+                    <h1>Revision <span>Center.</span></h1>
+                    <p class="page-subtitle">
+                        Revisit what you've learned and make your knowledge last longer.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="addTopicBtn">
+                    + Add New Topic
+                </button>
+            </div>
+
+
+            <!-- REVISION OVERVIEW -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Topics Added</span>
+                        <span class="stat-icon icon-blue">▤</span>
+                    </div>
+                    <h2 id="totalTopics">0</h2>
+                    <p>Your learning collection</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Due Today</span>
+                        <span class="stat-icon icon-orange">◷</span>
+                    </div>
+                    <h2 id="dueTopics">0</h2>
+                    <p>Topics waiting for revision</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon icon-green">✓</span>
+                    </div>
+                    <h2 id="completedTopics">0</h2>
+                    <p>Revisions completed today</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completion Rate</span>
+                        <span class="stat-icon icon-purple">↗</span>
+                    </div>
+                    <h2 id="completionRate">0%</h2>
+                    <p>Today's revision progress</p>
+                </div>
+
+            </div>
+
+
+            <!-- DAILY PROGRESS -->
+            <div class="revision-progress-card">
+
+                <div class="progress-heading">
+                    <div>
+                        <h3>Today's Revision Goal</h3>
+                        <p>Stay consistent with your revision routine.</p>
+                    </div>
+
+                    <span id="goalText">0 / 0 completed</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="goalProgress"></div>
+                </div>
+
+            </div>
+
+
+            <!-- REVISION CONTENT -->
+            <div class="content-grid">
+
+                <!-- LEFT: TOPIC LIST -->
+                <div class="revision-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Your Revision Schedule</h3>
+                            <p>Topics that need your attention.</p>
+                        </div>
+
+                        <select id="revisionFilter">
+                            <option value="all">All Topics</option>
+                            <option value="due">Due Today</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed Today</option>
+                        </select>
+                    </div>
+
+                    <div class="topic-list" id="topicList">
+
+                        <!-- Topics generated by JavaScript -->
+
+                    </div>
+
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">✦</div>
+                        <h3>No topics found</h3>
+                        <p>Add a topic to start building your revision schedule.</p>
+                        <button class="secondary-btn" id="emptyAddBtn">
+                            Add Your First Topic
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT: SPACED REPETITION -->
+                <div class="right-column">
+
+                    <div class="schedule-card">
+
+                        <div class="schedule-icon">↻</div>
+
+                        <h3>Smart Spaced Repetition</h3>
+
+                        <p>
+                            PadhAI helps you revisit topics at planned intervals
+                            so you can strengthen long-term memory.
+                        </p>
+
+                        <div class="interval-list">
+
+                            <div class="interval-item">
+                                <span class="interval-dot"></span>
+                                <div>
+                                    <strong>Day 1</strong>
+                                    <small>First revision</small>
+                                </div>
+                            </div>
+
+                            <div class="interval-item">
+                                <span class="interval-dot"></span>
+                                <div>
+                                    <strong>Day 3</strong>
+                                    <small>Second revision</small>
+                                </div>
+                            </div>
+
+                            <div class="interval-item">
+                                <span class="interval-dot"></span>
+                                <div>
+                                    <strong>Day 7</strong>
+                                    <small>Third revision</small>
+                                </div>
+                            </div>
+
+                            <div class="interval-item">
+                                <span class="interval-dot"></span>
+                                <div>
+                                    <strong>Day 14</strong>
+                                    <small>Fourth revision</small>
+                                </div>
+                            </div>
+
+                            <div class="interval-item">
+                                <span class="interval-dot"></span>
+                                <div>
+                                    <strong>Day 30</strong>
+                                    <small>Long-term review</small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="activity-card">
+
+                        <div class="activity-heading">
+                            <h3>Recent Activity</h3>
+                            <span>History</span>
+                        </div>
+
+                        <div id="activityList" class="activity-list">
+                            <!-- Generated by JavaScript -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD TOPIC MODAL -->
+<div class="modal-overlay" id="topicModal">
+
+    <div class="modal-box">
+
+        <button class="modal-close" id="closeModal">&times;</button>
+
+        <p class="eyebrow">BUILD YOUR KNOWLEDGE</p>
+
+        <h2>Add a Revision Topic</h2>
+
+        <p class="modal-description">
+            Add something you've recently learned and schedule your first revision.
+        </p>
+
+        <form id="topicForm">
+
+            <div class="form-group">
+                <label for="topicName">Topic Name</label>
+                <input
+                    type="text"
+                    id="topicName"
+                    placeholder="e.g. Java OOP Concepts"
+                    required
+                    maxlength="80"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="topicSubject">Subject</label>
+                <select id="topicSubject" required>
+                    <option value="">Select Subject</option>
+                    <option>Java</option>
+                    <option>Database Management</option>
+                    <option>SQL</option>
+                    <option>Web Development</option>
+                    <option>Data Structures</option>
+                    <option>Operating Systems</option>
+                    <option>Computer Networks</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="firstRevision">First Revision Date</label>
+                <input type="date" id="firstRevision" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Topic
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="revision.js"></script>
+
+</body>
+</html>
