@@ -37,6 +37,9 @@ let userAnswers = [];
 let timerInterval;
 let remainingTime = 0;
 
+let currentQuizTopic = "";
+let currentQuizSubject = "";
+
 
 // ========================================
 // DEMO QUESTION BANK
@@ -237,6 +240,50 @@ menuToggle.addEventListener("click", () => {
 
 
 // ========================================
+// SAVE QUIZ RESULT
+// ========================================
+
+function saveQuizResult(total, correct, wrong) {
+
+    const quizResult = {
+        topic: currentQuizTopic,
+        subject: currentQuizSubject,
+        total: total,
+        correct: correct,
+        wrong: wrong,
+        date: new Date().toISOString()
+    };
+
+    let quizHistory = [];
+
+    try {
+
+        quizHistory = JSON.parse(
+            localStorage.getItem("padhai_quiz_history") || "[]"
+        );
+
+        if (!Array.isArray(quizHistory)) {
+            quizHistory = [];
+        }
+
+    } catch (error) {
+
+        console.error("Could not load quiz history:", error);
+        quizHistory = [];
+
+    }
+
+    quizHistory.push(quizResult);
+
+    localStorage.setItem(
+        "padhai_quiz_history",
+        JSON.stringify(quizHistory)
+    );
+
+}
+
+
+// ========================================
 // START QUIZ
 // ========================================
 
@@ -255,6 +302,9 @@ quizForm.addEventListener("submit", function (e) {
         alert("Please enter a topic and select a subject.");
         return;
     }
+
+    currentQuizTopic = topic;
+    currentQuizSubject = subject;
 
     // Shuffle demo questions
     let shuffledQuestions = [...questionBank].sort(() => Math.random() - 0.5);
@@ -338,7 +388,6 @@ function renderQuestion() {
         optionsContainer.appendChild(optionElement);
 
     });
-
 
     if (currentQuestion === questions.length - 1) {
 
@@ -476,6 +525,12 @@ function finishQuiz() {
     const wrong = total - correct;
 
     const percentage = Math.round((correct / total) * 100);
+
+
+    // SAVE QUIZ RESULT FOR MY PROGRESS
+
+    saveQuizResult(total, correct, wrong);
+
 
     quizSection.classList.add("hidden");
 

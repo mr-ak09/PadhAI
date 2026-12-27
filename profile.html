@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | PadhAI</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <a href="index.html">Padh<span>AI</span></a>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="menu-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="smart-quiz.html" class="menu-link">
+                    <span>✎</span> Smart Quiz
+                </a>
+
+                <a href="revision.html" class="menu-link">
+                    <span>◷</span> Revision Center
+                </a>
+
+                <a href="progress.html" class="menu-link">
+                    <span>▥</span> My Progress
+                </a>
+
+                <p class="menu-heading">PERSONAL</p>
+
+                <a href="profile.html" class="menu-link active">
+                    <span>♙</span> My Profile
+                </a>
+
+                <a href="index.html#contact" class="menu-link">
+                    <span>✉</span> Help & Support
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="menu-link">
+                    <span>↪</span> Back to Home
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div class="topbar-title">
+                    <h2>My Profile</h2>
+                    <p>Manage your personal information and learning preferences.</p>
+                </div>
+
+                <div class="topbar-date" id="currentDate"></div>
+
+            </header>
+
+
+            <!-- PROFILE CONTENT -->
+
+            <section class="profile-content">
+
+                <!-- PROFILE HEADER -->
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        A
+                    </div>
+
+                    <div class="profile-header-info">
+
+                        <h2 id="displayName">Your Name</h2>
+
+                        <p id="displayEmail">your@email.com</p>
+
+                        <span class="profile-badge">PadhAI Learner</span>
+
+                    </div>
+
+                    <button class="edit-profile-btn" id="editProfileBtn">
+                        Edit Profile
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE GRID -->
+
+                <div class="profile-grid">
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="profile-card">
+
+                        <div class="card-heading">
+                            <h3>Personal Information</h3>
+                            <span>♙</span>
+                        </div>
+
+                        <div class="info-list">
+
+                            <div class="info-item">
+                                <label>Full Name</label>
+                                <p id="fullName">Not added</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Email Address</label>
+                                <p id="emailAddress">Not added</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>College / Institution</label>
+                                <p id="collegeName">Not added</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Course</label>
+                                <p id="courseName">Not added</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEARNING PREFERENCES -->
+
+                    <div class="profile-card">
+
+                        <div class="card-heading">
+                            <h3>Learning Preferences</h3>
+                            <span>✦</span>
+                        </div>
+
+                        <div class="info-list">
+
+                            <div class="info-item">
+                                <label>Preferred Subject</label>
+                                <p id="preferredSubject">Not selected</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Daily Learning Goal</label>
+                                <p id="dailyGoal">30 Minutes</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Learning Level</label>
+                                <p id="learningLevel">Beginner</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEARNING SUMMARY -->
+
+                    <div class="profile-card summary-card">
+
+                        <div class="card-heading">
+                            <h3>Learning Summary</h3>
+                            <span>▥</span>
+                        </div>
+
+                        <div class="summary-grid">
+
+                            <div class="summary-item">
+                                <h2 id="summaryQuizzes">0</h2>
+                                <p>Quizzes Taken</p>
+                            </div>
+
+                            <div class="summary-item">
+                                <h2 id="summaryAccuracy">0%</h2>
+                                <p>Average Accuracy</p>
+                            </div>
+
+                            <div class="summary-item">
+                                <h2 id="summaryRevisions">0</h2>
+                                <p>Revision Sessions</p>
+                            </div>
+
+                            <div class="summary-item">
+                                <h2 id="summaryTopics">0</h2>
+                                <p>Topics Added</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCOUNT SETTINGS -->
+
+                    <div class="profile-card">
+
+                        <div class="card-heading">
+                            <h3>Account Settings</h3>
+                            <span>⚙</span>
+                        </div>
+
+                        <div class="settings-list">
+
+                            <button class="setting-btn" id="editDetailsBtn">
+                                <span>Edit Personal Details</span>
+                                <span>→</span>
+                            </button>
+
+                            <button class="setting-btn" id="editPreferencesBtn">
+                                <span>Update Learning Preferences</span>
+                                <span>→</span>
+                            </button>
+
+                            <a href="index.html#contact" class="setting-btn">
+                                <span>Help & Support</span>
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EDIT PROFILE MODAL -->
+
+                <div class="modal-overlay" id="profileModal">
+
+                    <div class="profile-modal">
+
+                        <div class="modal-header">
+
+                            <h3>Edit Your Profile</h3>
+
+                            <button id="closeModal">&times;</button>
+
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="form-group">
+                                <label for="nameInput">Full Name</label>
+                                <input type="text" id="nameInput" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailInput">Email Address</label>
+                                <input type="email" id="emailInput" placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="collegeInput">College / Institution</label>
+                                <input type="text" id="collegeInput" placeholder="Enter your college">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="courseInput">Course</label>
+                                <input type="text" id="courseInput" placeholder="e.g. B.Tech IT">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Subjects</label>
+
+                                <div class="subject-checkboxes" id="subjectOptions">
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Java"> Java</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Python"> Python</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Database">
+                                        Database</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Web Development"> Web
+                                        Development</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Data Structures"> Data
+                                        Structures</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="HTML & CSS"> HTML &
+                                        CSS</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="JavaScript">
+                                        JavaScript</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="SQL"> SQL</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Operating Systems">
+                                        Operating Systems</label>
+
+                                    <label><input type="checkbox" name="preferredSubject" value="Computer Networks">
+                                        Computer Networks</label>
+
+                                    <label>
+                                        <input type="checkbox" name="preferredSubject" value="Other"
+                                            id="otherSubjectCheckbox">
+                                        Other
+                                    </label>
+
+                                    <div class="form-group" id="customSubjectGroup"
+                                        style="display: none; grid-column: 1 / -1;">
+                                        <input type="text" id="customSubjectInput"
+                                            placeholder="Enter your custom subject">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="goalInput">Daily Learning Goal</label>
+                                <select id="goalInput">
+                                    <option value="15 Minutes">15 Minutes</option>
+                                    <option value="30 Minutes">30 Minutes</option>
+                                    <option value="45 Minutes">45 Minutes</option>
+                                    <option value="60 Minutes">60 Minutes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="levelInput">Learning Level</label>
+                                <select id="levelInput">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+
+                            <div class="modal-actions">
+
+                                <button type="button" class="cancel-btn" id="cancelModal">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="save-btn">
+                                    Save Changes
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="profile.js"></script>
+
+</body>
+
+</html>
