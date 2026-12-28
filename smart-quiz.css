@@ -243,6 +243,23 @@ button {
     font-size: 12px;
     color: var(--muted);
 }
+.breadcrumb a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+    color: #67c090 !important;
+    cursor: pointer;
+}
+
+.breadcrumb .current-page {
+    color: var(--navy);
+    font-weight: 600;
+    cursor: default;
+}
 
 .breadcrumb i {
     font-size: 9px;

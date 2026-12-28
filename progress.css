@@ -188,6 +188,23 @@ a {
     color: var(--muted);
     font-size: 12px;
 }
+.breadcrumb a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+    color: #67c090 !important;
+    cursor: pointer;
+}
+
+.breadcrumb .current-page {
+    color: var(--navy);
+    font-weight: 600;
+    cursor: default;
+}
 
 .breadcrumb strong {
     color: var(--navy);
