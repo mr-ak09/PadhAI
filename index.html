@@ -1082,200 +1082,204 @@
     <!-- AUTHENTICATION POPUP SCRIPT -->
 
     <script>
-
         document.addEventListener('DOMContentLoaded', function () {
 
-            const overlay = document.getElementById('authOverlay');
+            // AUTHENTICATION ELEMENTS
 
-            const options = document.getElementById('authOptions');
+            const authOverlay = document.getElementById('authOverlay');
+            const authOptions = document.getElementById('authOptions');
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
 
-            const login = document.getElementById('loginSection');
+            const authClose = document.getElementById('authClose');
+            const openLogin = document.getElementById('openLogin');
+            const openSignup = document.getElementById('openSignup');
 
-            const signup = document.getElementById('signupSection');
+            const showSignup = document.getElementById('showSignup');
+            const showLogin = document.getElementById('showLogin');
 
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
 
-            // SHOW SELECTED AUTH SECTION
+            // LOCAL STORAGE KEYS
 
-            const show = (section) => {
-
-                options.style.display =
-                    section === 'options' ? 'block' : 'none';
-
-                login.style.display =
-                    section === 'login' ? 'block' : 'none';
-
-                signup.style.display =
-                    section === 'signup' ? 'block' : 'none';
-
-            };
+            const USER_KEY = 'padhai_demo_user';
+            const SESSION_KEY = 'padhai_logged_in';
 
 
-            // OPEN POPUP
+            // CLEAR OLD LOGIN DETAILS WHEN PAGE IS RESTORED
 
-            const open = () => {
+            function clearAuthForms() {
+                loginForm.reset();
+                signupForm.reset();
+            }
 
-                overlay.classList.add('active');
+            clearAuthForms();
 
-                overlay.setAttribute('aria-hidden', 'false');
-
-                document.body.classList.add('auth-open');
-
-                show('options');
-
-            };
-
-
-            // CLOSE POPUP
-
-            const close = () => {
-
-                overlay.classList.remove('active');
-
-                overlay.setAttribute('aria-hidden', 'true');
-
-                document.body.classList.remove('auth-open');
-
-            };
-
-
-            // OPEN POPUP FROM ALL GET STARTED BUTTONS
-
-            document.querySelectorAll('[data-auth-open]').forEach(el => {
-
-                el.addEventListener('click', function (e) {
-
-                    e.preventDefault();
-
-                    open();
-
-                });
-
+            window.addEventListener('pageshow', function () {
+                clearAuthForms();
             });
 
 
-            // CLOSE BUTTON
+            // OPEN AUTHENTICATION POPUP
 
-            document.getElementById('authClose')
-                .addEventListener('click', close);
+            function openAuthPopup() {
+                authOverlay.style.display = 'flex';
 
-
-            // LOGIN BUTTON
-
-            document.getElementById('openLogin')
-                .addEventListener('click', () => show('login'));
-
-
-            // SIGNUP BUTTON
-
-            document.getElementById('openSignup')
-                .addEventListener('click', () => show('signup'));
+                authOptions.style.display = 'block';
+                loginSection.style.display = 'none';
+                signupSection.style.display = 'none';
+            }
 
 
-            // SWITCH TO SIGNUP
+            // CLOSE AUTHENTICATION POPUP
 
-            document.getElementById('showSignup')
-                .addEventListener('click', e => {
+            function closeAuthPopup() {
+                authOverlay.style.display = 'none';
+                clearAuthForms();
+            }
 
+
+            // OPEN LOGIN SECTION
+
+            function openLoginSection() {
+                authOptions.style.display = 'none';
+                loginSection.style.display = 'block';
+                signupSection.style.display = 'none';
+            }
+
+
+            // OPEN SIGNUP SECTION
+
+            function openSignupSection() {
+                authOptions.style.display = 'none';
+                loginSection.style.display = 'none';
+                signupSection.style.display = 'block';
+            }
+
+
+            // OPEN POPUP BUTTONS
+
+            document.querySelectorAll('[data-auth-open]').forEach(function (button) {
+                button.addEventListener('click', function (e) {
                     e.preventDefault();
-
-                    show('signup');
-
+                    openAuthPopup();
                 });
+            });
+
+            if (openLogin) {
+                openLogin.addEventListener('click', openLoginSection);
+            }
+
+            if (openSignup) {
+                openSignup.addEventListener('click', openSignupSection);
+            }
+
+            if (showSignup) {
+                showSignup.addEventListener('click', openSignupSection);
+            }
+
+            if (showLogin) {
+                showLogin.addEventListener('click', openLoginSection);
+            }
+
+            if (authClose) {
+                authClose.addEventListener('click', closeAuthPopup);
+            }
+
+            authOverlay.addEventListener('click', function (e) {
+                if (e.target === authOverlay) {
+                    closeAuthPopup();
+                }
+            });
 
 
-            // SWITCH TO LOGIN
+            // SIGNUP FUNCTIONALITY
 
-            document.getElementById('showLogin')
-                .addEventListener('click', e => {
+            signupForm.addEventListener('submit', function (e) {
 
-                    e.preventDefault();
+                e.preventDefault();
 
-                    show('login');
+                const name = document.getElementById('signupName').value.trim();
+                const email = document.getElementById('signupEmail').value.trim();
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
 
-                });
-
-
-            // CLOSE WHEN CLICKING OUTSIDE MODAL
-
-            overlay.addEventListener('click', e => {
-
-                if (e.target === overlay) {
-
-                    close();
-
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
                 }
 
-            });
+                const existingUser = localStorage.getItem(USER_KEY);
 
+                if (existingUser) {
 
-            // CLOSE WITH ESCAPE KEY
+                    const savedUser = JSON.parse(existingUser);
 
-            document.addEventListener('keydown', e => {
-
-                if (
-                    e.key === 'Escape' &&
-                    overlay.classList.contains('active')
-                ) {
-
-                    close();
-
-                }
-
-            });
-
-
-            // SIGNUP FORM - FRONTEND DEMO ONLY
-
-            document.getElementById('signupForm')
-                .addEventListener('submit', function (e) {
-
-                    e.preventDefault();
-
-                    const password =
-                        document.getElementById('signupPassword').value;
-
-                    const confirmPassword =
-                        document.getElementById('confirmPassword').value;
-
-
-                    if (password !== confirmPassword) {
-
-                        alert('Passwords do not match.');
-
+                    if (savedUser.email === email) {
+                        alert('An account with this email already exists. Please login.');
                         return;
-
                     }
+                }
+
+                const user = {
+                    name: name,
+                    email: email,
+                    password: password
+                };
+
+                localStorage.setItem(USER_KEY, JSON.stringify(user));
+
+                localStorage.setItem(SESSION_KEY, 'true');
+
+                alert('Account created successfully! Welcome to PadhAI.');
+
+                this.reset();
+
+                window.location.replace('dashboard.html');
+
+            });
 
 
-                    alert(
-                        'Signup form is working. Real account creation will be connected with the backend.'
-                    );
+            // LOGIN FUNCTIONALITY
+
+            loginForm.addEventListener('submit', function (e) {
+
+                e.preventDefault();
+
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+
+                const savedUser = localStorage.getItem(USER_KEY);
+
+                if (!savedUser) {
+                    alert('No account found. Please sign up first.');
+                    return;
+                }
+
+                const user = JSON.parse(savedUser);
+
+                if (email === user.email && password === user.password) {
+
+                    localStorage.setItem(SESSION_KEY, 'true');
+
+                    alert('Login successful! Welcome back.');
 
                     this.reset();
 
-                    show('login');
+                    window.location.replace('dashboard.html');
 
-                });
+                } else {
 
+                    alert('Invalid email or password. Please try again.');
 
-            // LOGIN FORM - FRONTEND DEMO ONLY
+                }
 
-            document.getElementById('loginForm')
-                .addEventListener('submit', function (e) {
-
-                    e.preventDefault();
-
-                    alert(
-                        'Login interface is working. Real authentication will be connected with the backend.'
-                    );
-
-                    this.reset();
-
-                });
+            });
 
         });
-
     </script>
+
 
 </body>
 
