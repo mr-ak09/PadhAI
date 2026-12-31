@@ -1196,7 +1196,9 @@
 
             // SIGNUP FUNCTIONALITY
 
-            signupForm.addEventListener('submit', function (e) {
+
+
+            signupForm.addEventListener('submit', async function (e) {
 
                 e.preventDefault();
 
@@ -1210,68 +1212,97 @@
                     return;
                 }
 
-                const existingUser = localStorage.getItem(USER_KEY);
+                try {
 
-                if (existingUser) {
+                    const response = await fetch('http://localhost:8080/api/auth/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            password: password
+                        })
+                    });
 
-                    const savedUser = JSON.parse(existingUser);
+                    const message = await response.text();
 
-                    if (savedUser.email === email) {
-                        alert('An account with this email already exists. Please login.');
-                        return;
+                    if (response.ok) {
+
+                        alert('Account created successfully! Welcome to PadhAI.');
+
+                        this.reset();
+
+                        // Temporary frontend session until token authentication is implemented
+                        localStorage.setItem(SESSION_KEY, 'true');
+
+                        window.location.replace('dashboard.html');
+
+                    } else {
+
+                        alert(message);
+
                     }
+
+                } catch (error) {
+
+                    console.error('Signup error:', error);
+
+                    alert('Unable to connect to PadhAI server. Please make sure the backend is running.');
+
                 }
-
-                const user = {
-                    name: name,
-                    email: email,
-                    password: password
-                };
-
-                localStorage.setItem(USER_KEY, JSON.stringify(user));
-
-                localStorage.setItem(SESSION_KEY, 'true');
-
-                alert('Account created successfully! Welcome to PadhAI.');
-
-                this.reset();
-
-                window.location.replace('dashboard.html');
 
             });
 
 
             // LOGIN FUNCTIONALITY
 
-            loginForm.addEventListener('submit', function (e) {
+
+
+            loginForm.addEventListener('submit', async function (e) {
 
                 e.preventDefault();
 
                 const email = document.getElementById('loginEmail').value.trim();
                 const password = document.getElementById('loginPassword').value;
 
-                const savedUser = localStorage.getItem(USER_KEY);
+                try {
 
-                if (!savedUser) {
-                    alert('No account found. Please sign up first.');
-                    return;
-                }
+                    const response = await fetch('http://localhost:8080/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    });
 
-                const user = JSON.parse(savedUser);
+                    const message = await response.text();
 
-                if (email === user.email && password === user.password) {
+                    if (response.ok) {
 
-                    localStorage.setItem(SESSION_KEY, 'true');
+                        localStorage.setItem(SESSION_KEY, 'true');
 
-                    alert('Login successful! Welcome back.');
+                        alert('Login successful! Welcome back.');
 
-                    this.reset();
+                        this.reset();
 
-                    window.location.replace('dashboard.html');
+                        window.location.replace('dashboard.html');
 
-                } else {
+                    } else {
 
-                    alert('Invalid email or password. Please try again.');
+                        alert(message);
+
+                    }
+
+                } catch (error) {
+
+                    console.error('Login error:', error);
+
+                    alert('Unable to connect to PadhAI server. Please make sure the backend is running.');
 
                 }
 
