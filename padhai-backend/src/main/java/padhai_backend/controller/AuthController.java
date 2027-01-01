@@ -1,4 +1,5 @@
 package padhai_backend.controller;
+import org.springframework.security.core.Authentication;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,6 +10,7 @@ import jakarta.validation.Valid;
 import padhai_backend.dto.RegisterRequest;
 import padhai_backend.entity.User;
 import padhai_backend.repository.UserRepository;
+import padhai_backend.security.JwtService;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -17,11 +19,14 @@ public class AuthController {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public AuthController(UserRepository userRepository,
-                          PasswordEncoder passwordEncoder) {
+                          PasswordEncoder passwordEncoder,
+                          JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     // USER REGISTRATION
@@ -48,10 +53,10 @@ public class AuthController {
                 .body("Registration successful!");
     }
 
-    // USER LOGIN
+    // USER LOGIN WITH JWT
 
     @PostMapping("/login")
-    public ResponseEntity<String> loginUser(
+    public ResponseEntity<?> loginUser(
             @RequestBody RegisterRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
@@ -67,6 +72,31 @@ public class AuthController {
                     .body("Invalid email or password!");
         }
 
-        return ResponseEntity.ok("Login successful!");
+        String token = jwtService.generateToken(user.getEmail());
+
+        return ResponseEntity.ok(
+                new LoginResponse(
+                        "Login successful!",
+                        token,
+                        user.getName(),
+                        user.getEmail()
+                )
+        );
+    }
+    @GetMapping("/me")
+public ResponseEntity<String> getCurrentUser(Authentication authentication) {
+    return ResponseEntity.ok(
+            "Authenticated user: " + authentication.getName()
+    );
+}
+
+    // LOGIN RESPONSE
+
+    public record LoginResponse(
+            String message,
+            String token,
+            String name,
+            String email
+    ) {
     }
 }

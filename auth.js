@@ -1,6 +1,6 @@
-// ======================================
+
 // PADHAI - LOGIN & SIGNUP FUNCTIONALITY
-// ======================================
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const loginSection = document.getElementById("loginSection");
     const signupSection = document.getElementById("signupSection");
+
+    const API_URL = "http://localhost:8080/api/auth";
 
     // Switch to Signup
     if (showSignup) {
@@ -35,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Signup Form
     if (signupForm) {
-        signupForm.addEventListener("submit", function (event) {
+        signupForm.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             const name = document.getElementById("signupName").value.trim();
@@ -48,8 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            if (password.length < 6) {
-                alert("Password must contain at least 6 characters.");
+            if (password.length < 8) {
+                alert("Password must contain at least 8 characters.");
                 return;
             }
 
@@ -58,18 +60,43 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            alert("Signup successful! You can now log in.");
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password
+                    })
+                });
 
-            signupForm.reset();
+                const message = await response.text();
 
-            signupSection.style.display = "none";
-            loginSection.style.display = "block";
+                if (!response.ok) {
+                    throw new Error(message);
+                }
+
+                alert("Signup successful! You can now log in.");
+
+                signupForm.reset();
+
+                document.getElementById("loginEmail").value = email;
+
+                signupSection.style.display = "none";
+                loginSection.style.display = "block";
+
+            } catch (error) {
+                alert(error.message || "Signup failed. Please try again.");
+            }
         });
     }
 
     // Login Form
     if (loginForm) {
-        loginForm.addEventListener("submit", function (event) {
+        loginForm.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             const email = document.getElementById("loginEmail").value.trim();
@@ -80,9 +107,45 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            alert("Login interface is working! Real authentication will be added with the backend.");
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
 
-            loginForm.reset();
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        typeof data === "string" ? data : "Invalid email or password."
+                    );
+                }
+
+                // Store JWT token and user information
+                localStorage.setItem("padhai_token", data.token);
+
+                localStorage.setItem("padhai_demo_user", JSON.stringify({
+                    name: data.name,
+                    email: data.email
+                }));
+
+                localStorage.setItem("padhai_logged_in", "true");
+
+                alert("Login successful! Welcome to PadhAI.");
+
+                loginForm.reset();
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                alert(error.message || "Login failed. Please try again.");
+            }
         });
     }
 

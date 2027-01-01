@@ -1081,235 +1081,94 @@
 
     <!-- AUTHENTICATION POPUP SCRIPT -->
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
+    <!-- AUTHENTICATION POPUP SCRIPT -->
 
-            // AUTHENTICATION ELEMENTS
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
 
-            const authOverlay = document.getElementById('authOverlay');
-            const authOptions = document.getElementById('authOptions');
-            const loginSection = document.getElementById('loginSection');
-            const signupSection = document.getElementById('signupSection');
+        const authOverlay = document.getElementById('authOverlay');
+        const authOptions = document.getElementById('authOptions');
+        const loginSection = document.getElementById('loginSection');
+        const signupSection = document.getElementById('signupSection');
 
-            const authClose = document.getElementById('authClose');
-            const openLogin = document.getElementById('openLogin');
-            const openSignup = document.getElementById('openSignup');
+        const authClose = document.getElementById('authClose');
+        const openLogin = document.getElementById('openLogin');
+        const openSignup = document.getElementById('openSignup');
 
-            const showSignup = document.getElementById('showSignup');
-            const showLogin = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
 
-            const loginForm = document.getElementById('loginForm');
-            const signupForm = document.getElementById('signupForm');
+        // Clear forms
+        function clearAuthForms() {
+            loginForm.reset();
+            signupForm.reset();
+        }
 
-            // LOCAL STORAGE KEYS
+        clearAuthForms();
 
-            const USER_KEY = 'padhai_demo_user';
-            const SESSION_KEY = 'padhai_logged_in';
-
-
-            // CLEAR OLD LOGIN DETAILS WHEN PAGE IS RESTORED
-
-            function clearAuthForms() {
-                loginForm.reset();
-                signupForm.reset();
-            }
-
+        window.addEventListener('pageshow', function () {
             clearAuthForms();
-
-            window.addEventListener('pageshow', function () {
-                clearAuthForms();
-            });
-
-
-            // OPEN AUTHENTICATION POPUP
-
-            function openAuthPopup() {
-                authOverlay.style.display = 'flex';
-
-                authOptions.style.display = 'block';
-                loginSection.style.display = 'none';
-                signupSection.style.display = 'none';
-            }
-
-
-            // CLOSE AUTHENTICATION POPUP
-
-            function closeAuthPopup() {
-                authOverlay.style.display = 'none';
-                clearAuthForms();
-            }
-
-
-            // OPEN LOGIN SECTION
-
-            function openLoginSection() {
-                authOptions.style.display = 'none';
-                loginSection.style.display = 'block';
-                signupSection.style.display = 'none';
-            }
-
-
-            // OPEN SIGNUP SECTION
-
-            function openSignupSection() {
-                authOptions.style.display = 'none';
-                loginSection.style.display = 'none';
-                signupSection.style.display = 'block';
-            }
-
-
-            // OPEN POPUP BUTTONS
-
-            document.querySelectorAll('[data-auth-open]').forEach(function (button) {
-                button.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    openAuthPopup();
-                });
-            });
-
-            if (openLogin) {
-                openLogin.addEventListener('click', openLoginSection);
-            }
-
-            if (openSignup) {
-                openSignup.addEventListener('click', openSignupSection);
-            }
-
-            if (showSignup) {
-                showSignup.addEventListener('click', openSignupSection);
-            }
-
-            if (showLogin) {
-                showLogin.addEventListener('click', openLoginSection);
-            }
-
-            if (authClose) {
-                authClose.addEventListener('click', closeAuthPopup);
-            }
-
-            authOverlay.addEventListener('click', function (e) {
-                if (e.target === authOverlay) {
-                    closeAuthPopup();
-                }
-            });
-
-
-            // SIGNUP FUNCTIONALITY
-
-
-
-            signupForm.addEventListener('submit', async function (e) {
-
-                e.preventDefault();
-
-                const name = document.getElementById('signupName').value.trim();
-                const email = document.getElementById('signupEmail').value.trim();
-                const password = document.getElementById('signupPassword').value;
-                const confirmPassword = document.getElementById('confirmPassword').value;
-
-                if (password !== confirmPassword) {
-                    alert('Passwords do not match!');
-                    return;
-                }
-
-                try {
-
-                    const response = await fetch('http://localhost:8080/api/auth/register', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            name: name,
-                            email: email,
-                            password: password
-                        })
-                    });
-
-                    const message = await response.text();
-
-                    if (response.ok) {
-
-                        alert('Account created successfully! Welcome to PadhAI.');
-
-                        this.reset();
-
-                        // Temporary frontend session until token authentication is implemented
-                        localStorage.setItem(SESSION_KEY, 'true');
-
-                        window.location.replace('dashboard.html');
-
-                    } else {
-
-                        alert(message);
-
-                    }
-
-                } catch (error) {
-
-                    console.error('Signup error:', error);
-
-                    alert('Unable to connect to PadhAI server. Please make sure the backend is running.');
-
-                }
-
-            });
-
-
-            // LOGIN FUNCTIONALITY
-
-
-
-            loginForm.addEventListener('submit', async function (e) {
-
-                e.preventDefault();
-
-                const email = document.getElementById('loginEmail').value.trim();
-                const password = document.getElementById('loginPassword').value;
-
-                try {
-
-                    const response = await fetch('http://localhost:8080/api/auth/login', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            email: email,
-                            password: password
-                        })
-                    });
-
-                    const message = await response.text();
-
-                    if (response.ok) {
-
-                        localStorage.setItem(SESSION_KEY, 'true');
-
-                        alert('Login successful! Welcome back.');
-
-                        this.reset();
-
-                        window.location.replace('dashboard.html');
-
-                    } else {
-
-                        alert(message);
-
-                    }
-
-                } catch (error) {
-
-                    console.error('Login error:', error);
-
-                    alert('Unable to connect to PadhAI server. Please make sure the backend is running.');
-
-                }
-
-            });
-
         });
-    </script>
+
+        // Open authentication popup
+        function openAuthPopup() {
+            authOverlay.style.display = 'flex';
+            authOptions.style.display = 'block';
+            loginSection.style.display = 'none';
+            signupSection.style.display = 'none';
+        }
+
+        // Close popup
+        function closeAuthPopup() {
+            authOverlay.style.display = 'none';
+            clearAuthForms();
+        }
+
+        // Open login
+        function openLoginSection() {
+            authOptions.style.display = 'none';
+            loginSection.style.display = 'block';
+            signupSection.style.display = 'none';
+        }
+
+        // Open signup
+        function openSignupSection() {
+            authOptions.style.display = 'none';
+            loginSection.style.display = 'none';
+            signupSection.style.display = 'block';
+        }
+
+        // Popup buttons
+        document.querySelectorAll('[data-auth-open]').forEach(function (button) {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                openAuthPopup();
+            });
+        });
+
+        if (openLogin) {
+            openLogin.addEventListener('click', openLoginSection);
+        }
+
+        if (openSignup) {
+            openSignup.addEventListener('click', openSignupSection);
+        }
+
+        if (authClose) {
+            authClose.addEventListener('click', closeAuthPopup);
+        }
+
+        authOverlay.addEventListener('click', function (e) {
+            if (e.target === authOverlay) {
+                closeAuthPopup();
+            }
+        });
+
+    });
+</script>
+
+<!-- LOGIN & SIGNUP API -->
+<script src="auth.js"></script>
 
 
 </body>
